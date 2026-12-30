@@ -92,7 +92,7 @@ button.jp:active,a.jp:active{background:#ece5d3}
 .pick{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px 26px;align-items:center}
 .pick label{display:block;font:900 22px/1.3 "Noto Serif TC","PMingLiU",serif}
 .pick select{width:100%;min-height:48px;margin-top:8px;border:2px solid var(--ink);border-radius:6px;padding:0 12px;background:#fff;font-size:16px}
-.map{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-auto-rows:56px;gap:6px}
+.map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:56px;gap:6px}
 .map button{border:1.5px solid var(--ink);border-radius:2px;padding:2px;line-height:1.15;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);--c:var(--red);--d:var(--sun);background:radial-gradient(circle at 0 0,var(--c) 0 var(--r,9px),#0000 calc(var(--r,9px) + .5px)),radial-gradient(circle at 100% 100%,var(--c) 0 var(--r,9px),#0000 calc(var(--r,9px) + .5px)),radial-gradient(circle at 100% 0,var(--d) 0 var(--r,9px),#0000 calc(var(--r,9px) + .5px)),radial-gradient(circle at 0 100%,var(--d) 0 var(--r,9px),#0000 calc(var(--r,9px) + .5px)),var(--wall2)}
 .map button b{display:block;font:900 19px/1.1 "Noto Serif TC","PMingLiU",serif}
 .map button:hover{--c:#2f7d5b}
@@ -253,9 +253,9 @@ html{scroll-padding-top:78px}body{padding-bottom:calc(92px + env(safe-area-inset
 .flt .scr .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.flt .scr .tabs button{padding:5px 2px}
 #dock .scr .tabs button{min-width:0;padding:3px 0;font-size:15px}#dock .lg{display:none}#dock .sm{display:inline}
 #dock{width:calc(100vw - 20px);top:calc(8px + env(safe-area-inset-top));border-radius:12px;padding:4px}#dock select,#dock .rd{display:none}#dock .scr{margin:0;border-radius:8px}
-/* 縣市：22 個全部攤開 */
-.pick .map{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:50px;gap:5px}
-.pick .map button{--r:5px;font-size:13px;padding:4px 0 2px}.pick .map button b{font-size:18px}
+/* 縣市：全部攤開 */
+.pick .map{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:50px;gap:5px}
+.pick .map button{--r:6px;font-size:14px;padding:4px 0 2px}.pick .map button b{font-size:18px}
 .flt{padding-block:18px 24px}.row{display:none}.lab{font-size:17px;margin:18px 0 8px}
 .go{padding:10px 14px;gap:12px}.go b{font-size:18px}.go em{font-size:0}.go em::after{content:"↓";font-size:22px}
 .three button{flex-direction:column;gap:0;text-align:center;font-size:15px;white-space:normal!important;padding-inline:4px!important}.three svg{width:46px;height:46px}
@@ -320,6 +320,8 @@ dialog.pl{border:0;padding:0;color:var(--ink);max-width:none;max-height:none}
 {
 const HM='https://huangmomtaiwan.com/mom-gift/',PX='https://huangmom.pixnet.net/blog/posts/17330643072';
 const C='台北 新北 基隆 桃園 新竹市 新竹縣 苗栗 台中 彰化 南投 雲林 嘉義市 嘉義縣 台南 高雄 屏東 宜蘭 花蓮 台東 澎湖 金門 連江'.split(' ');
+/* 選單只列本島；卡片上的門市縣市仍完整顯示 */
+const CC=C.filter(c=>!['澎湖','金門','連江'].includes(c));
 const K=[['網路申請','免消費，手機填單寄到家'],['實體門市','到店、到櫃或到展場領取'],['消費／運費','要買東西、付運費或處理費'],['抽選／限量','完成任務後抽籤，或每月限量'],['手冊折扣','到專櫃、門市或官網，憑孕媽身分買得更便宜']];
 const G=[['','不分階段'],['p','孕期活動'],['b','產後新生兒活動']];
 const V={A:'官方查證',B:'整理站查證',C:'未證實'};
@@ -461,7 +463,7 @@ const Q=q=>[...document.querySelectorAll(q)],put=(q,h)=>Q(q).forEach(x=>x.innerH
 const go=(id,f)=>{const o={behavior:calm()?'auto':'smooth'};id==='top'?scrollTo({top:0,...o}):$(id).scrollIntoView(o);if(f)f.focus({preventScroll:true})};
 const slide=()=>Q('.seg').forEach(g=>{const b=g.querySelector('[aria-pressed=true]'),t=g.querySelector('.thumb');if(!b||!b.offsetWidth)return;t.style.width=b.offsetWidth+'px';t.style.height=b.offsetHeight+'px';t.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;if(g.scrollWidth>g.clientWidth)g.scrollTo({left:b.offsetLeft-(g.clientWidth-b.offsetWidth)/2,behavior:calm()?'auto':'smooth'})});
 const draw=()=>{
-  put('[data-map]',C.map(c=>{const n=D.filter(d=>d.cts.includes(c)).length;return `<button type="button" data-c="${c}" class="${n?'':'no'}" aria-pressed="${S.c===c}" aria-label="${full(c)}，${n} 項有門市">${c}<b>${n}</b></button>`}).join(''));
+  put('[data-map]',CC.map(c=>{const n=D.filter(d=>d.cts.includes(c)).length;return `<button type="button" data-c="${c}" class="${n?'':'no'}" aria-pressed="${S.c===c}" aria-label="${full(c)}，${n} 項有門市">${c}<b>${n}</b></button>`}).join(''));
   put('[data-tabs]',[['全部'],...K].map((k,i)=>`<button type="button" data-k="${i-1}" aria-pressed="${S.k===i-1}"><span class="lg">${k[0]}</span><span class="sm" aria-label="${k[0]}">${['全部','網路','門市','消費','抽選','折扣'][i]}</span><small>${D.filter(d=>(i===0||d.k===i-1)&&hit(d,false)).length} 項</small></button>`).join(''));
   put('[data-stage]',G.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="${S.g===g[0]}"><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#${{p:'mama',b:'baby'}[g[0]]||'s1'}"/></svg><span>${g[1].replace('活動','<wbr>活動')}<small>${D.filter(d=>(!g[0]||d.s.includes(g[0]))&&hit(d,true,false)).length} 項</small></span></button>`).join(''));
   const r=D.filter(d=>hit(d));
@@ -474,7 +476,7 @@ const draw=()=>{
   $('list').innerHTML=K.map((k,i)=>{const a=r.filter(d=>d.k===i).sort((x,y)=>own(x)-own(y)||(x.v>y.v)-(x.v<y.v));return a.length?`<section class="sec"><div class="sh"><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#s${i}"/></svg><div><h2>${k[0]}</h2><p>${k[1]}</p></div></div><div class="grid">${a.map(card).join('')}</div></section>`:''}).join('')||'<div class="none"><svg viewBox="0 0 130 84" aria-hidden="true"><use href="#nap"/></svg><p>這個組合沒有符合的媽媽禮。放寬一個條件，或清除篩選再看看。</p></div>';
   Q('[data-county]').forEach(x=>x.value=S.c);Q('[data-f]').forEach(x=>x.checked=S[x.dataset.f]);Q('[data-q]').forEach(x=>{if(x!==document.activeElement)x.value=S.q});
   slide();cnt();save();if($('plan').open)render()};
-put('[data-county]','<option value="">全台灣</option>'+C.map(c=>`<option value="${c}">${full(c)}</option>`).join(''));
+put('[data-county]','<option value="">全台灣</option>'+CC.map(c=>`<option value="${c}">${full(c)}</option>`).join(''));
 $('nfree').textContent=D.filter(d=>d.f).length;$('noff').textContent=D.filter(d=>d.v==='A').length;
 /* 從浮動工具列改篩選時，回到結果開頭 */
 const jumpRes=x=>{if(x.closest('#dock'))go('res')};
@@ -490,7 +492,7 @@ $('list').onclick=x=>{const b=x.target.closest('[data-o]');if(!b)return;const i=
 const cnt=()=>{const n=S.want.length;Q('[data-n]').forEach(x=>x.textContent=n);$('wantNames').textContent=S.want.slice().reverse().join('、');bottom()};
 /* 說明列的按鈕看得到時就不重複顯示 */
 const bottom=()=>{const q=document.querySelector('.tip .pill').getBoundingClientRect();document.documentElement.classList.toggle('picked',S.want.length>0&&!(q.top>70&&q.bottom<innerHeight-70))};
-S.want=S.want.filter(i=>D.some(d=>d.id===i));
+S.want=S.want.filter(i=>D.some(d=>d.id===i));if(S.c&&!CC.includes(S.c))S.c='';
 let mode=matchMedia('(max-width:760px)').matches?'m':'d',job=0;
 const SER='"Noto Serif TC","PMingLiU",serif',SAN='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',INK='#1f4039',RED='#b5352a',SUN='#edb843',PAP='#fffaf0',SOFT='#4c6a62';
 const pic={},sheep=(id,w,h)=>pic[id]||(pic[id]=new Promise(ok=>{const m=new Image();m.onload=()=>ok(m);m.onerror=()=>ok(null);m.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${document.querySelector('body>svg defs').outerHTML}<use href="#${id}" width="${w}" height="${h}"/></svg>`)}));
