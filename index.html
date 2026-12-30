@@ -55,7 +55,7 @@ button.jp:active,a.jp:active{background:#ece5d3}
 .seg{border-radius:10px;padding:4px;isolation:isolate}
 .seg .tabs{display:flex}
 .seg .tabs button{flex:1 1 0;min-height:52px;border:0;border-radius:7px;background:none;color:inherit;font-weight:700;line-height:1.25;padding:5px 12px;cursor:pointer;transition:color .25s,background .2s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.seg small{display:block;font-size:13px;font-weight:400}
+.sm{display:none}.seg small{display:block;font-size:13px;font-weight:400}
 .seg .tabs button[aria-pressed=true]{color:var(--washi)}
 .seg .tabs button:not([aria-pressed=true]):hover{background:rgba(31,64,57,.07)}
 .thumb{position:absolute;left:0;top:0;z-index:-1;border-radius:7px;background:var(--ink);transition:transform .3s ease,width .3s ease}
@@ -93,7 +93,7 @@ button.jp:active,a.jp:active{background:#ece5d3}
 .pick label{display:block;font:900 22px/1.3 "Noto Serif TC","PMingLiU",serif}
 .pick select{width:100%;min-height:48px;margin-top:8px;border:2px solid var(--ink);border-radius:6px;padding:0 12px;background:#fff;font-size:16px}
 .map{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-auto-rows:56px;gap:6px}
-.map button{border:1.5px solid var(--ink);border-radius:2px;padding:2px;line-height:1.15;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);--c:var(--red);--d:var(--sun);background:radial-gradient(circle at 0 0,var(--c) 0 9px,#0000 9.5px),radial-gradient(circle at 100% 100%,var(--c) 0 9px,#0000 9.5px),radial-gradient(circle at 100% 0,var(--d) 0 9px,#0000 9.5px),radial-gradient(circle at 0 100%,var(--d) 0 9px,#0000 9.5px),var(--wall2)}
+.map button{border:1.5px solid var(--ink);border-radius:2px;padding:2px;line-height:1.15;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);--c:var(--red);--d:var(--sun);background:radial-gradient(circle at 0 0,var(--c) 0 var(--r,9px),#0000 calc(var(--r,9px) + .5px)),radial-gradient(circle at 100% 100%,var(--c) 0 var(--r,9px),#0000 calc(var(--r,9px) + .5px)),radial-gradient(circle at 100% 0,var(--d) 0 var(--r,9px),#0000 calc(var(--r,9px) + .5px)),radial-gradient(circle at 0 100%,var(--d) 0 var(--r,9px),#0000 calc(var(--r,9px) + .5px)),var(--wall2)}
 .map button b{display:block;font:900 19px/1.1 "Noto Serif TC","PMingLiU",serif}
 .map button:hover{--c:#2f7d5b}
 .map button.no{background:none;border-style:dashed}
@@ -249,11 +249,13 @@ dl{margin:0;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px;
 @media(min-width:761px){html{scroll-padding-top:92px}}
 @media(max-width:760px){
 html{scroll-padding-top:78px}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-.scr{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:-6px}.scr::-webkit-scrollbar{display:none}.scr .tabs{width:max-content}.scr .tabs button{flex:none;min-width:92px}
+/* 分類：六個全部攤開，不用左右滑 */
+.flt .scr .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.flt .scr .tabs button{padding:5px 2px}
+#dock .scr .tabs button{min-width:0;padding:3px 0;font-size:15px}#dock .lg{display:none}#dock .sm{display:inline}
 #dock{width:calc(100vw - 20px);top:calc(8px + env(safe-area-inset-top));border-radius:12px;padding:4px}#dock select,#dock .rd{display:none}#dock .scr{margin:0;border-radius:8px}
-/* 縣市：兩排左右滑 */
-.pick .map{grid-template-columns:none;grid-template-rows:repeat(2,52px);grid-auto-flow:column;grid-auto-columns:66px;grid-auto-rows:auto;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;-webkit-mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 34px),#0000);mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 34px),#0000)}
-.pick .map button{scroll-snap-align:center}
+/* 縣市：22 個全部攤開 */
+.pick .map{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:50px;gap:5px}
+.pick .map button{--r:5px;font-size:13px;padding:4px 0 2px}.pick .map button b{font-size:18px}
 .flt{padding-block:18px 24px}.row{display:none}.lab{font-size:17px;margin:18px 0 8px}
 .go{padding:10px 14px;gap:12px}.go b{font-size:18px}.go em{font-size:0}.go em::after{content:"↓";font-size:22px}
 .three button{flex-direction:column;gap:0;text-align:center;font-size:15px;white-space:normal!important;padding-inline:4px!important}.three svg{width:46px;height:46px}
@@ -460,7 +462,7 @@ const go=(id,f)=>{const o={behavior:calm()?'auto':'smooth'};id==='top'?scrollTo(
 const slide=()=>Q('.seg').forEach(g=>{const b=g.querySelector('[aria-pressed=true]'),t=g.querySelector('.thumb');if(!b||!b.offsetWidth)return;t.style.width=b.offsetWidth+'px';t.style.height=b.offsetHeight+'px';t.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;if(g.scrollWidth>g.clientWidth)g.scrollTo({left:b.offsetLeft-(g.clientWidth-b.offsetWidth)/2,behavior:calm()?'auto':'smooth'})});
 const draw=()=>{
   put('[data-map]',C.map(c=>{const n=D.filter(d=>d.cts.includes(c)).length;return `<button type="button" data-c="${c}" class="${n?'':'no'}" aria-pressed="${S.c===c}" aria-label="${full(c)}，${n} 項有門市">${c}<b>${n}</b></button>`}).join(''));
-  put('[data-tabs]',[['全部'],...K].map((k,i)=>`<button type="button" data-k="${i-1}" aria-pressed="${S.k===i-1}">${k[0]}<small>${D.filter(d=>(i===0||d.k===i-1)&&hit(d,false)).length} 項</small></button>`).join(''));
+  put('[data-tabs]',[['全部'],...K].map((k,i)=>`<button type="button" data-k="${i-1}" aria-pressed="${S.k===i-1}"><span class="lg">${k[0]}</span><span class="sm" aria-label="${k[0]}">${['全部','網路','門市','消費','抽選','折扣'][i]}</span><small>${D.filter(d=>(i===0||d.k===i-1)&&hit(d,false)).length} 項</small></button>`).join(''));
   put('[data-stage]',G.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="${S.g===g[0]}"><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#${{p:'mama',b:'baby'}[g[0]]||'s1'}"/></svg><span>${g[1].replace('活動','<wbr>活動')}<small>${D.filter(d=>(!g[0]||d.s.includes(g[0]))&&hit(d,true,false)).length} 項</small></span></button>`).join(''));
   const r=D.filter(d=>hit(d));
   $('sum').textContent=`${S.c?full(S.c)+'可領':'全台'}共 ${r.length} 項`+(S.c&&!S.shop?`，其中 ${r.filter(d=>d.cts.includes(S.c)).length} 項在當地有門市`:'');
