@@ -262,7 +262,7 @@ html{scroll-padding-top:78px}body{padding-bottom:calc(92px + env(safe-area-inset
 .due{display:block;font-size:14px;line-height:1.55;color:var(--soft)}.due b{color:var(--ink)}
 .more,.stg .v,.got{display:none}.open .got,.done .got{display:flex}.open .more{display:flex;margin-top:4px}.open .due{display:none}.open .stg .v{display:inline}
 .mb{display:inline-flex;border:1px solid var(--hair);background:var(--washi);cursor:pointer}.foot{gap:6px 8px}
-#bar{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(400px,calc(100vw - 28px));display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1fr;border-radius:14px;padding:5px;box-shadow:0 8px 24px -8px rgba(31,64,57,.4)}
+#bar{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(400px,calc(100vw - 28px));display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border-radius:14px;padding:5px;box-shadow:0 8px 24px -8px rgba(31,64,57,.4)}
 #bar button{border:0;background:none;color:inherit;border-radius:9px;min-height:54px;font-size:13px;font-weight:700;line-height:1.3;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:transparent;transition:background .2s}
 #bar button:active{background:#ece5d3}#bar svg{width:24px;height:24px}#bar .on{color:var(--red)}
 #sheet[open]{display:flex;flex-direction:column;gap:14px;position:fixed;inset:auto 8px calc(8px + env(safe-area-inset-bottom));width:auto;max-width:none;max-height:84dvh;margin:0;overflow:auto;border-radius:16px;padding:10px 16px 16px;animation:up .28s ease-out;background:var(--washi)}
@@ -275,15 +275,20 @@ html{scroll-padding-top:78px}body{padding-bottom:calc(92px + env(safe-area-inset
 }
 </style>
 <nav id="dock" class="jp" aria-label="快速篩選"><select data-county aria-label="選擇縣市"></select><div class="seg scr"><i class="thumb"></i><div class="tabs" data-tabs role="group" aria-label="領取方式"></div></div><button type="button" class="rd" data-go="dates">日期表</button><button type="button" class="rd" data-go="filters">↑ 篩選</button></nav>
-<nav id="bar" class="jp" aria-label="手機工具列"><button type="button" data-sheet="county"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-5.5 7-8.5 7-11.5a7 7 0 0 0-14 0C5 12.5 7 15.5 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="bc">全台灣</span></button><button type="button" data-sheet="more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span id="bf">篩選</span></button><button type="button" data-plan><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5M4 13l1.5 1.5L8 11.5M4 19.5L5.5 21 8 18M12 6.5h8M12 13h8M12 19.5h8"/></svg><span>清單 <b data-n>0</b></span></button><button type="button" data-go="dates"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>日期</button><button type="button" data-go="top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>頂部</button></nav>
+<nav id="bar" class="jp" aria-label="手機工具列"><button type="button" data-sheet="county"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-5.5 7-8.5 7-11.5a7 7 0 0 0-14 0C5 12.5 7 15.5 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="bc">全台灣</span></button><button type="button" data-sheet="more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span id="bf">篩選</span></button><button type="button" data-go="dates"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>日期</button><button type="button" data-go="top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>頂部</button></nav>
 <dialog id="sheet" class="jp" aria-labelledby="sht"><div class="top"><h2 id="sht"></h2><button type="button" class="x" data-close aria-label="關閉">✕</button></div>
 <div data-v="county"><div class="map" data-map role="group" aria-label="縣市篩選"></div></div>
 <div data-v="more"><label class="field jp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input type="search" data-q placeholder="搜尋品牌或贈品" aria-label="搜尋品牌或贈品"></label><div class="seg" style="position:relative;margin:14px 0"><i class="thumb"></i><div class="tabs three" data-stage role="group" aria-label="階段"></div></div>
 <div class="sws"><label class="sw"><input type="checkbox" role="switch" data-f="free">只看免費</label><label class="sw"><input type="checkbox" role="switch" data-f="off">只看官方查證</label><label class="sw"><input type="checkbox" role="switch" data-f="shop">只看有門市</label></div></div>
 <button type="button" class="pill jp pri" data-close="res" id="see"></button></dialog>
-<button type="button" id="fab" class="pill jp pri" data-plan hidden>我的清單 <b data-n>0</b></button>
+<div id="fab" class="jp" role="region" aria-label="我的領取清單"><p><b>已選 <span data-n>0</span> 項</b><small id="wantNames"></small></p><button type="button" class="pill jp pri" data-plan>匯出清單</button></div>
 <style>
-#fab{position:fixed;z-index:19;right:24px;bottom:24px;min-height:52px;padding:0 22px;font-size:16px;box-shadow:0 6px 18px -8px rgba(31,64,57,.5)}@media(max-width:760px){#fab{display:none}}
+/* 勾選後固定在畫面底部，滑到哪裡都能匯出 */
+#fab{position:fixed;z-index:19;left:50%;bottom:20px;width:min(620px,calc(100vw - 32px));display:flex;align-items:center;gap:16px;border-radius:12px;padding:8px 8px 8px 20px;box-shadow:0 8px 24px -8px rgba(31,64,57,.45);transform:translate(-50%,calc(100% + 130px));visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+.picked #fab{transform:translate(-50%,0);visibility:visible;transition:transform .3s ease}
+#fab p{flex:1;min-width:0;line-height:1.35}#fab b{font-size:17px}#fab small{display:block;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#fab .pill{min-height:48px;padding:0 24px}
+.picked body{padding-bottom:96px}
+@media(max-width:760px){#fab{bottom:calc(84px + env(safe-area-inset-bottom));width:min(400px,calc(100vw - 28px));padding:6px 6px 6px 16px}#fab b{font-size:16px}#fab small{font-size:13px}#fab .pill{padding:0 18px}.picked body{padding-bottom:calc(158px + env(safe-area-inset-bottom))}}
 dialog.pl{border:0;padding:0;color:var(--ink);max-width:none;max-height:none}
 .pl::backdrop{background:rgba(31,64,57,.5)}
 #plan[open]{display:flex;flex-direction:column;width:min(1240px,94vw);height:min(860px,94dvh);background:#f5efe0;border-radius:14px;overflow:hidden}
@@ -471,7 +476,9 @@ pick('[data-map]','c',v=>S.c=S.c===v?'':v);pick('[data-tabs]','k',v=>S.k=+v);pic
 $('clr').onclick=()=>{Object.assign(S,{c:'',g:'',k:-1,q:'',free:false,off:false,shop:false});draw();document.querySelector('[data-tabs] button').focus({preventScroll:true})};
 $('list').onclick=x=>{const b=x.target.closest('[data-o]');if(!b)return;const i=b.dataset.o,o=!opened.has(i);o?opened.add(i):opened.delete(i);b.closest('.card').classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'收起':'看領法'};
 /* 我的清單：畫成一張固定尺寸的圖 */
-const cnt=()=>{const n=S.want.length;Q('[data-n]').forEach(x=>x.textContent=n);$('fab').hidden=!n};
+const cnt=()=>{const n=S.want.length;Q('[data-n]').forEach(x=>x.textContent=n);$('wantNames').textContent=S.want.slice().reverse().join('、');bottom()};
+/* 說明列的按鈕看得到時就不重複顯示 */
+const bottom=()=>{const q=document.querySelector('.tip .pill').getBoundingClientRect();document.documentElement.classList.toggle('picked',S.want.length>0&&!(q.top>70&&q.bottom<innerHeight-70))};
 S.want=S.want.filter(i=>D.some(d=>d.id===i));
 let mode=matchMedia('(max-width:760px)').matches?'m':'d',job=0;
 const SER='"Noto Serif TC","PMingLiU",serif',SAN='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',INK='#1f4039',RED='#b5352a',SUN='#edb843',PAP='#fffaf0',SOFT='#4c6a62';
@@ -554,7 +561,7 @@ Q('[data-close]').forEach(b=>b.onclick=()=>{sh.close();if(b.dataset.close)go('re
 sh.onclick=x=>{if(x.target===sh){const q=sh.getBoundingClientRect();if(x.clientY<q.top||x.clientY>q.bottom||x.clientX<q.left||x.clientX>q.right)sh.close()}};
 matchMedia('(min-width:761px)').onchange=()=>sh.open&&sh.close();
 Q('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-let tk=0;const dockIt=()=>{tk=0;document.documentElement.classList.toggle('docked',$('filters').getBoundingClientRect().bottom<0&&$('dates').getBoundingClientRect().top>140)};
+let tk=0;const dockIt=()=>{tk=0;bottom();document.documentElement.classList.toggle('docked',$('filters').getBoundingClientRect().bottom<0&&$('dates').getBoundingClientRect().top>140)};
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(dockIt)},{passive:true});
 new ResizeObserver(slide).observe(document.body);
 $('list').onchange=x=>{const w=x.target.dataset.w;if(w){S.want=x.target.checked?[...S.want,w]:S.want.filter(y=>y!==w);cnt();save();return}const i=x.target.dataset.d;if(!i)return;S.done=x.target.checked?[...S.done,i]:S.done.filter(y=>y!==i);x.target.closest('.card').classList.toggle('done',x.target.checked);save()};
