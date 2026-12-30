@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 媽媽禮地圖專案個案</title>
+<meta name="description" content="家人懷孕後，我把散在貼文、部落格和官網的媽媽禮整理成一個可以依縣市查詢、勾選並匯出清單的網站。企劃、內容架構與視覺方向：劉芷涵。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 媽媽禮地圖｜專案個案">
+<meta property="og:description" content="把散在各處的孕期福利，整理成一張可以帶出門的清單。企劃・內容架構・視覺方向：劉芷涵。">
+<meta property="og:image" content="https://renaliu2026.github.io/2027babygift/case/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{--wall:#d3e5d8;--mint:#e6f0e6;--paper:#fffaf0;--washi:#fdfaf2;--sand:#f5efe0;--ink:#1f4039;--soft:#4c6a62;--hair:#c9c0a9;--red:#b5352a;--sun:#edb843;--blue:#2f6690;
+--bag:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--paper) 14px 17px,#2f7d5b 17px 31px,var(--paper) 31px 34px,var(--blue) 34px 48px,var(--paper) 48px 51px);
+--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23fffaf0' d='M0 0h64v64H0z'/%3E%3Cg fill='%231f4039'%3E%3Ccircle r='19'/%3E%3Ccircle cx='64' r='19'/%3E%3Ccircle cy='64' r='19'/%3E%3Ccircle cx='64' cy='64' r='19'/%3E%3C/g%3E%3Cg fill='%23edb843'%3E%3Ccircle r='13'/%3E%3Ccircle cx='64' r='13'/%3E%3Ccircle cy='64' r='13'/%3E%3Ccircle cx='64' cy='64' r='13'/%3E%3C/g%3E%3Cg fill='%23b5352a'%3E%3Cellipse cx='32' cy='19' rx='6.5' ry='12'/%3E%3Cellipse cx='32' cy='45' rx='6.5' ry='12'/%3E%3Cellipse cx='19' cy='32' rx='12' ry='6.5'/%3E%3Cellipse cx='45' cy='32' rx='12' ry='6.5'/%3E%3C/g%3E%3Cg fill='%2379b39b'%3E%3Cellipse cx='32' cy='32' rx='4' ry='17' transform='rotate(45 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='4' ry='17' transform='rotate(-45 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23edb843'/%3E%3Cpath d='M0 0h64v64H0z' fill='none' stroke='%231f4039' stroke-opacity='.35'/%3E%3C/svg%3E");--terr:#efe7d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cg fill='%23b5352a'%3E%3Cpath d='M8 12l7-3 3 6-6 3zM70 40l6 2-2 6-7-2zM100 8l5 4-5 4z'/%3E%3C/g%3E%3Cg fill='%2379b39b'%3E%3Cpath d='M34 30l8-2 1 7-7 2zM88 28l6-4 4 6-5 3zM18 44l6-1 1 5-5 2z'/%3E%3C/g%3E%3Cg fill='%231f4039'%3E%3Cpath d='M52 10l4 1-1 4-4-1zM110 44l5-2 1 5zM42 52l4-1v4z'/%3E%3C/g%3E%3Cg fill='%23edb843'%3E%3Cpath d='M60 24l6-2 2 5-6 2zM4 34l5 1-2 5zM82 52l6-2 1 4z'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--washi);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}p{margin:0}a{color:var(--red)}
+h1,h2,h3{font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,4vw,42px);word-break:keep-all;overflow-wrap:anywhere}h3{font-size:22px}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+.lead{max-width:40em;margin-top:14px;color:var(--soft)}
+.tag{display:inline-block;background:var(--red);color:var(--paper);font:900 15px/1 "Noto Serif TC","PMingLiU",serif;letter-spacing:.16em;padding:8px 10px 8px 13px;border-radius:3px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--red);color:#fff;border:1px solid var(--red)}
+.btn.w{background:var(--washi);color:var(--ink);border-color:var(--ink)}.btn:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.win{background:var(--ink);border-radius:10px;padding:10px;margin:0}.win img{border-radius:4px;width:100%}
+.ph{background:var(--ink);border-radius:30px;padding:9px;margin:0}.ph img{border-radius:22px;width:100%}
+.tiles{height:64px;background:var(--tile) center/64px 64px repeat-x;border-block:4px solid var(--ink)}
+.bag{height:18px;background:var(--bag)}
+/* 首屏 */
+.hero{background:var(--wall)}
+.awn{height:52px;background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--paper) 34px 68px);-webkit-mask:linear-gradient(#000 0 0) top/100% 35px no-repeat,radial-gradient(circle at 17px 0,#000 16.5px,#0000 17px) 0 35px/34px 17px repeat-x;mask:linear-gradient(#000 0 0) top/100% 35px no-repeat,radial-gradient(circle at 17px 0,#000 16.5px,#0000 17px) 0 35px/34px 17px repeat-x}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(28px,5vw,64px);align-items:center;padding:34px max(5vw,18px) 0;max-width:1290px}
+.hero h1{font-size:clamp(42px,5.4vw,68px);line-height:1.12}.hero h1 span{display:block}
+.sub{font:900 clamp(20px,2.3vw,26px)/1.5 "Noto Serif TC","PMingLiU",serif;color:var(--red);margin-top:14px}
+.hero .lead{color:var(--ink)}
+.me{margin-top:20px;padding-left:16px;border-left:4px solid var(--red);line-height:1.6}.me b{font:900 21px/1.4 "Noto Serif TC","PMingLiU",serif;margin-right:8px}
+.duo{position:relative;padding-bottom:34px}.duo .ph{position:absolute;right:-6px;bottom:0;width:25%;border-radius:20px;padding:6px}.duo .ph img{border-radius:15px}
+.walk{display:flex;justify-content:space-between;max-width:900px;margin:18px auto -30px;padding:0 24px;position:relative}.walk svg{width:clamp(58px,9vw,104px);height:auto}
+.floor{background:var(--terr);height:56px;border-top:4px solid var(--ink)}
+.facts{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px)}.facts dl{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px}
+.facts dt{font-size:14px;color:#b9d2c5}.facts dd{margin:0;font-weight:700;line-height:1.5}
+/* 發想 */
+.led{width:100%;border-collapse:collapse;margin-top:34px}.led th{text-align:left;font-size:15px;color:var(--soft);padding:0 20px 10px 0;border-bottom:2px solid var(--ink)}
+.led td{padding:20px 24px 20px 0;border-bottom:1px solid var(--hair);vertical-align:top;width:50%}.led td:first-child{font:900 20px/1.55 "Noto Serif TC","PMingLiU",serif}
+/* 查證 */
+.fun{display:grid;grid-template-columns:auto 1fr auto 1.7fr auto;gap:14px 26px;align-items:center;margin-top:36px}
+.fun b{display:block;font:900 clamp(56px,8vw,96px)/1 "Noto Serif TC","PMingLiU",serif}.fun .end b{color:var(--red)}.fun div>span{font-size:15px;line-height:1.5;display:block;margin-top:8px}
+.fun p{border-top:2px solid var(--ink);padding-top:10px;font-size:15px;line-height:1.7}
+.bar{display:flex;height:58px;margin-top:44px;border:2px solid var(--ink);border-radius:4px;overflow:hidden;font-weight:700}.bar span{display:flex;align-items:center;padding:0 16px;white-space:nowrap}
+.bar .a{flex:50;background:var(--ink);color:var(--paper)}.bar .b{flex:49;background:var(--sun)}.bar .c{flex:2;padding:0!important;background:var(--red)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin-top:18px;font-size:16px;line-height:1.65}.lv b{display:block}
+/* 功能 */
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,56px)}
+.steps h3{margin-top:20px}.steps p{margin-top:6px;font-size:16px;line-height:1.7}.steps .ph{max-width:300px;width:100%}.steps .ph img{aspect-ratio:600/1216;object-fit:contain;background:var(--paper)}
+.cmp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px clamp(28px,4vw,56px);align-items:center;margin-top:76px}
+.cmp table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px;line-height:1.6}.cmp th{white-space:nowrap}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--hair)}.cmp thead th{border-bottom:2px solid var(--ink)}
+/* 迭代 */
+.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 28px;margin-top:56px}.it header{grid-column:1/-1;max-width:44em}.it header p{margin-top:6px}
+.it figure{margin:0}.it figcaption{font:700 17px/1.6 "LXGW WenKai TC","DFKai-SB",serif;margin-top:8px}.it .old img{filter:saturate(.75)}
+.it.s{max-width:760px}
+.more{margin:56px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}.more li{border-top:2px solid var(--ink);padding-top:14px}.more b{display:block;font:900 19px/1.5 "Noto Serif TC","PMingLiU",serif}
+/* 視覺 */
+.mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:36px}.mats figure{margin:0}.mats i{display:block;height:128px;border:2px solid var(--ink);border-radius:4px}.mats figcaption{font-size:15px;line-height:1.5;margin-top:8px}.mats b{display:block}
+.pal{display:flex;margin-top:32px;border:2px solid var(--ink);border-radius:4px;overflow:hidden}.pal span{flex:1;padding:44px 12px 10px;font-size:14px;line-height:1.4}
+.cast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;margin:44px 0 0;padding:0;list-style:none}.cast li{width:116px;text-align:center;font-size:15px;line-height:1.45}.cast svg{width:104px;height:106px}
+/* 角色 */
+.role{background:var(--ink);color:var(--paper)}.role .lead{color:#c5d9ce}
+.rc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}.rc>div{background:var(--paper);color:var(--ink);border-radius:4px;outline:1px solid var(--ink);outline-offset:-8px;padding:30px 30px 26px}
+.rc ul{margin:14px 0 0;padding-left:1.2em}.rc li{margin-bottom:10px;line-height:1.65}.rc li b{color:var(--red)}
+.ai{margin-top:28px;border-top:1px solid #4f7067;padding-top:20px;max-width:52em;color:#dbe8e0}
+/* 成果 */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px}.nums b{display:block;font:900 clamp(52px,7vw,84px)/1 "Noto Serif TC","PMingLiU",serif;color:var(--red)}.nums span{display:block;margin-top:10px;line-height:1.55}
+.sm{font-size:15px;color:var(--soft);margin-top:32px;max-width:46em}
+footer{background:var(--wall);border-top:4px solid var(--ink)}footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;padding:36px max(5vw,18px);max-width:1290px}footer svg{width:140px;height:90px}footer div div{flex:1 1 260px}footer .btns{margin:0;flex:none}
+@media(max-width:860px){.hero .in,.cmp,.rc{grid-template-columns:minmax(0,1fr)}.facts dl,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.fun{grid-template-columns:minmax(0,1fr);gap:18px}.mats{grid-template-columns:repeat(2,minmax(0,1fr))}.pal{flex-wrap:wrap}.pal span{flex:1 0 33%}.steps{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.cast{justify-content:center}}
+@media(max-width:600px){body{font-size:16px}.walk svg:nth-child(n+5){display:none}.it:not(.s){grid-template-columns:minmax(0,1fr);gap:18px}.more,.lv{grid-template-columns:minmax(0,1fr)}.led thead{display:none}.led td{display:block;width:auto;padding:14px 0}.led td:first-child{border:0;padding-bottom:0}.led td:last-child{padding-top:4px}.bar span{padding:0 10px;font-size:15px}.walk{justify-content:space-evenly}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bw"><circle cx="60" cy="76" r="21"/><circle cx="41" cy="75" r="13"/><circle cx="79" cy="75" r="13"/><circle cx="45" cy="89" r="13"/><circle cx="75" cy="89" r="13"/><circle cx="60" cy="93" r="14"/></g>
+<g id="cw"><circle cx="46" cy="35" r="9"/><circle cx="60" cy="30" r="11"/><circle cx="74" cy="35" r="9"/></g>
+<g id="body"><path d="M47 98v14M73 98v14" stroke="#1f4039" stroke-width="9" stroke-linecap="round"/><use href="#bw" fill="#1f4039" stroke="#1f4039" stroke-width="5"/><use href="#bw" fill="#fffaf0"/><path d="M41 82q4 5 8 0M71 82q4 5 8 0" fill="none" stroke="#d9cdb2" stroke-width="2.5" stroke-linecap="round"/></g>
+<g id="hd"><g fill="none" stroke-linecap="round"><path id="hn" d="M41 33c-13-7-23 5-17 13 5 6 13 1 9-5" stroke="#1f4039" stroke-width="10"/><path d="M41 33c-13-7-23 5-17 13 5 6 13 1 9-5" stroke="#edb843" stroke-width="5.5"/><path d="M79 33c13-7 23 5 17 13-5 6-13 1-9-5" stroke="#1f4039" stroke-width="10"/><path d="M79 33c13-7 23 5 17 13-5 6-13 1-9-5" stroke="#edb843" stroke-width="5.5"/></g>
+<g fill="#f3c79d" stroke="#1f4039" stroke-width="2.5"><ellipse cx="35" cy="54" rx="9" ry="5" transform="rotate(-18 35 54)"/><ellipse cx="85" cy="54" rx="9" ry="5" transform="rotate(18 85 54)"/><ellipse cx="60" cy="50" rx="23" ry="19"/></g>
+<use href="#cw" fill="#1f4039" stroke="#1f4039" stroke-width="5"/><use href="#cw" fill="#fffaf0"/>
+<g fill="#1f4039"><circle cx="50" cy="50" r="2.8"/><circle cx="70" cy="50" r="2.8"/></g><path d="M54 56q3 4.5 6 0q3 4.5 6 0" fill="none" stroke="#1f4039" stroke-width="2.2" stroke-linecap="round"/><g fill="#d9604f" opacity=".6"><ellipse cx="44" cy="57" rx="4.5" ry="3"/><ellipse cx="76" cy="57" rx="4.5" ry="3"/></g></g>
+<g id="fl"><g fill="#b5352a" stroke="#1f4039" stroke-width="1.5"><circle cx="0" cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/></g><circle r="3.5" fill="#edb843"/></g>
+<symbol id="mama" viewBox="0 0 120 122"><use href="#body"/><use href="#hd"/><use href="#fl" transform="translate(80 27)"/><g transform="rotate(-5 60 86)"><rect x="42" y="71" width="36" height="27" rx="3" fill="#e88f86" stroke="#1f4039" stroke-width="2.5"/><path d="M48 71v27" stroke="#1f4039" stroke-width="1.5"/><path d="M63 92c-11-8-5-15 0-10 5-5 11 2 0 10z" fill="#fffaf0"/></g></symbol>
+<symbol id="s0" viewBox="0 0 120 122"><use href="#body"/><use href="#hd"/><g transform="rotate(8 62 86)"><rect x="50" y="68" width="22" height="34" rx="4" fill="#1f4039"/><rect x="53" y="72" width="16" height="24" rx="1" fill="#d3e5d8"/><path d="M61 90c-8-6-4-11 0-7 4-4 8 1 0 7z" fill="#b5352a"/></g></symbol>
+<symbol id="s1" viewBox="0 0 120 122"><use href="#body"/><use href="#hd"/><g stroke="#1f4039" stroke-width="2.5"><path d="M76 82c0-14 24-14 24 0" fill="none" stroke-width="4"/><path d="M70 82h36l-3 28H73z" fill="#fffaf0"/></g><path d="M73 84h7l1 24h-6z" fill="#b5352a"/><path d="M84 84h8v24h-7z" fill="#2f7d5b"/><path d="M96 84h7l-2 24h-6z" fill="#2f6690"/></symbol>
+<symbol id="s2" viewBox="0 0 120 122"><use href="#body"/><use href="#hd"/><g stroke="#1f4039" stroke-width="2.5"><circle cx="48" cy="92" r="13" fill="#edb843"/><circle cx="70" cy="87" r="16" fill="#edb843"/></g><circle cx="70" cy="87" r="11" fill="none" stroke="#a87516" stroke-width="1.5"/><text x="70" y="92.5" text-anchor="middle" font-size="15" font-weight="700" fill="#1f4039">元</text></symbol>
+<symbol id="s3" viewBox="0 0 120 122"><use href="#body"/><use href="#hd"/><g stroke="#1f4039" stroke-width="2.2"><path d="M50 76l-6-18 5-2 6 20zM58 76v-22h5v22zM66 76l6-19 5 2-6 18z" fill="#fffaf0"/><path d="M46 74h30l-3 32H49z" fill="#b5352a"/></g><path d="M48 80h26M50 101h22" stroke="#edb843" stroke-width="3"/><text x="61" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#fffaf0">籤</text></symbol>
+<symbol id="s4" viewBox="0 0 120 122"><use href="#body"/><use href="#hd"/><g transform="rotate(-8 62 90)"><path d="M42 78h30l12 13-12 13H42z" fill="#edb843" stroke="#1f4039" stroke-width="2.5" stroke-linejoin="round"/><circle cx="74" cy="91" r="2.8" fill="#fffaf0" stroke="#1f4039" stroke-width="1.5"/><text x="56" y="97" text-anchor="middle" font-size="16" font-weight="700" fill="#b5352a">折</text></g></symbol>
+<symbol id="baby" viewBox="0 0 120 122"><path d="M27 76C20-10 100-10 93 76" fill="none" stroke="#1f4039" stroke-width="5"/><use href="#hd" transform="translate(0 6)"/><path d="M22 72h76l-6 44H28z" fill="#fffaf0" stroke="#1f4039" stroke-width="3" stroke-linejoin="round"/><path d="M25 74h9l4 40h-8z" fill="#b5352a"/><path d="M39 74h9l2 40h-8z" fill="#2f7d5b"/><path d="M54 74h12v40H54z" fill="#2f6690"/><path d="M72 74h9l-3 40h-8z" fill="#2f7d5b"/><path d="M86 74h9l-5 40h-8z" fill="#b5352a"/><g fill="#1f4039"><ellipse cx="48" cy="73" rx="6" ry="4.5"/><ellipse cx="72" cy="73" rx="6" ry="4.5"/></g></symbol>
+<symbol id="nap" viewBox="0 0 130 84"><g transform="translate(6 -30)"><use href="#bw" fill="#1f4039" stroke="#1f4039" stroke-width="5" transform="translate(8 2)"/><use href="#bw" fill="#fffaf0" transform="translate(8 2)"/><g transform="translate(-22 30) scale(.86)"><use href="#hd"/><ellipse cx="50" cy="50" rx="5" ry="4" fill="#f3c79d"/><ellipse cx="70" cy="50" rx="5" ry="4" fill="#f3c79d"/><path d="M46 49q4 4 8 0M66 49q4 4 8 0" fill="none" stroke="#1f4039" stroke-width="2.4" stroke-linecap="round"/></g></g></symbol>
+</defs></svg>
+
+<header class="hero"><div class="awn" aria-hidden="true"></div>
+<div class="in"><div>
+<span class="tag">個人專案</span>
+<h1><span>2027</span><span>媽媽禮地圖</span></h1>
+<p class="sub">家人懷孕後，我把散在各處的孕期福利，整理成一張可以帶出門的清單。</p>
+<p class="lead">選縣市，就知道哪裡能領、要不要花錢、期限到什麼時候。勾選想領的品項，還能匯出成一頁圖片，照著行程去領。</p>
+<p class="me"><b>劉芷涵</b>企劃、內容架構、視覺方向</p>
+<div class="btns"><a class="btn" href="https://renaliu2026.github.io/2027babygift/" target="_blank" rel="noopener">打開網站</a><a class="btn w" href="#design">看設計怎麼改出來</a></div>
+</div>
+<div class="duo"><div class="win"><img src="img/desk.jpg" width="1280" height="800" alt="媽媽禮地圖電腦版首頁：遮雨棚、羊咩柑仔店插圖與縣市花磚"></div><div class="ph"><img src="img/p-home.jpg" width="600" height="1216" alt="媽媽禮地圖手機版首頁"></div></div></div>
+<div class="walk" aria-hidden="true"><svg viewBox="0 0 120 122"><use href="#mama"/></svg><svg viewBox="0 0 120 122"><use href="#baby"/></svg><svg viewBox="0 0 120 122"><use href="#s1"/></svg><svg viewBox="0 0 120 122"><use href="#s0"/></svg><svg viewBox="0 0 120 122"><use href="#s3"/></svg><svg viewBox="0 0 120 122"><use href="#s4"/></svg></div>
+<div class="floor" aria-hidden="true"></div></header>
+<div class="facts"><dl><div><dt>類型</dt><dd>單頁資訊查詢網站</dd></div><div><dt>技術</dt><dd>HTML、CSS、JavaScript，GitHub Pages</dd></div><div><dt>時間</dt><dd>2026 年 12 月</dd></div><div><dt>形式</dt><dd>個人專案，與 AI 協作</dd></div></dl></div>
+
+<main>
+<section class="band"><div class="in"><span class="tag">發想</span>
+<h2>福利一直都在，<wbr>難的是找到還有效的那一個</h2>
+<p class="lead">懷孕期間，品牌、藥局和百貨都有憑媽媽手冊領取的贈品或折扣。家人懷孕後，我從社群上的懶人包開始整理，發現光有清單還不夠。</p>
+<table class="led"><thead><tr><th>遇到的狀況</th><th>網站怎麼回應</th></tr></thead><tbody>
+<tr><td>消息散在貼文、留言、部落格和品牌官網</td><td>集中成同一種卡片：贈品、資格、領法、費用、期限、縣市，一眼就能比較。</td></tr>
+<tr><td>很多攻略是前兩年的，活動早就停辦</td><td>只收 2027 年能領或等得到下一梯的活動，並標示每一項是怎麼查證的。</td></tr>
+<tr><td>有些店只開在某些縣市</td><td>點一下縣市花磚，只留下當地有門市或能線上申請的品項。</td></tr>
+<tr><td>看完一長串，還是不知道出門要去哪幾間</td><td>勾選「想領」，匯出成一頁清單，分成到店領和在家辦。</td></tr>
+</tbody></table></div></section>
+
+<section class="band" style="background:var(--mint)"><div class="in"><span class="tag">查證</span>
+<h2>先刪掉領不到的，<wbr>再補上漏掉的</h2>
+<div class="fun"><div><b>70</b><span>項，一篇熱門懶人包<br>列出的活動</span></div><p>刪除 13 項：已截止、申請頁失效，或查不到 2027 消息</p><div><b>57</b><span>項保留</span></div><p>補上 44 項：留言提到的活動、新生兒禮與百貨手冊折扣 26 項，第二篇貼文 10 項，網路品牌 8 項</p><div class="end"><b>101</b><span>項上線</span></div></div>
+<div class="bar" role="img" aria-label="查證等級：官方查證 50 項、整理站查證 49 項、未證實 2 項"><span class="a">官方查證 50</span><span class="b">整理站查證 49</span><span class="c"></span></div>
+<div class="lv"><p><b>官方查證</b>看過品牌官網、活動頁或官方社群。</p><p><b>整理站查證</b>官方頁要登入才看得到時，改用近期仍在更新的整理站比對。</p><p><b>未證實 2 項</b>只有網友分享或店家自述。照樣列出，但直接寫明不保證。</p></div>
+</div></section>
+<div class="tiles" aria-hidden="true"></div>
+
+<section class="band"><div class="in"><span class="tag">功能</span>
+<h2>從「哪裡有」到<wbr>「帶著清單出門」</h2>
+<ol class="steps">
+<li><div class="ph"><img src="img/p-county.jpg" width="600" height="1216" loading="lazy" alt="手機版選擇縣市，台中被選取"></div><h3>選縣市</h3><p>花磚上的數字是當地有門市的項目數，再用孕期、產後和領取方式縮小範圍。</p></li>
+<li><div class="ph"><img src="img/p-cards.jpg" width="600" height="1216" loading="lazy" alt="手機版卡片，已勾選四項想領，底部出現匯出清單列"></div><h3>勾想領</h3><p>勾選後，畫面底部固定顯示已選幾項和「匯出清單」，滑到哪裡都按得到。</p></li>
+<li><div class="ph"><img src="img/plan-m.jpg" width="720" height="1280" loading="lazy" alt="匯出的手機版一頁清單，分成出門到店領與在家線上辦"></div><h3>匯出一頁清單</h3><p>自動分成到店領和線上辦，到店的品項留了日期欄，截圖後自己填行程。</p></li>
+</ol>
+<div class="cmp"><div class="win"><img src="img/desk-list.jpg" width="1280" height="800" loading="lazy" alt="電腦版瀏覽卡片，頂端有浮動篩選列，底部有匯出清單列"></div>
+<div><h3>手機和電腦，兩種操作方式</h3><table><thead><tr><th></th><th>手機</th><th>電腦</th></tr></thead><tbody><tr><th>篩選</th><td>底部工具列，單手就按得到</td><td>頂端浮動列，邊看邊切換</td></tr><tr><th>卡片</th><td>先看重點，點開才看領法</td><td>完整資訊直接攤開</td></tr><tr><th>匯出</th><td>直式 1080×1920</td><td>橫式 1920×1080</td></tr></tbody></table></div></div>
+</div></section>
+
+<section class="band" id="design" style="background:var(--sand)"><div class="in"><span class="tag">設計迭代</span>
+<h2>做過，<wbr>用過，<wbr>再改掉</h2>
+<div class="it"><header><h3>從查詢工具，變成一間柑仔店</h3><p>第一版功能完整，但沒有個性。我把風格定為台式復古，再加上 2027 羊年的小羊，讓查福利像逛老雜貨店。</p></header><figure class="old"><div class="win"><img src="img/v1.jpg" width="1280" height="800" loading="lazy" alt="第一版：桃紅色背景與方格地圖"></div><figcaption>第一版</figcaption></figure><figure><div class="win"><img src="img/desk.jpg" width="1280" height="800" loading="lazy" alt="現在的版本：台式復古風格"></div><figcaption>現在</figcaption></figure></div>
+<div class="it"><header><h3>試過玻璃按鈕，最後換成日系簡約</h3><p>原本想用 Liquid Glass 增加科技感，做出來才發現反光和花磚互相搶戲。改成素色紙感、細線框，主角才回到內容。</p></header><figure class="old"><div class="win"><img src="img/glass-desk.jpg" width="1280" height="800" loading="lazy" alt="玻璃風格的篩選區"></div><figcaption>玻璃版</figcaption></figure><figure><div class="win"><img src="img/new-desk.jpg" width="1280" height="800" loading="lazy" alt="日系簡約風格的篩選區"></div><figcaption>日系簡約版</figcaption></figure></div>
+<div class="it s"><header><h3>看不出來能滑的，就不要藏起來</h3><p>手機版的分類原本要左右滑，實際用過才發現後面的選項根本不會被看到。改成六個全部攤開。</p></header><figure class="old"><div class="win"><img src="img/cat-before.jpg" width="560" height="507" loading="lazy" alt="改版前：分類被切在畫面外"></div><figcaption>要左右滑</figcaption></figure><figure><div class="win"><img src="img/cat-after.jpg" width="560" height="507" loading="lazy" alt="改版後：六個分類排成兩排"></div><figcaption>一次看完</figcaption></figure></div>
+<ul class="more"><li><b>匯出按鈕跟著畫面走</b>原本只在清單最上面，選到後面還要滑回去。現在勾選後就固定在底部。</li><li><b>拿掉幾乎沒有門市的選項</b>外島可到店的項目太少，從縣市選項移除，資料仍保留在卡片上。</li></ul>
+</div></section>
+<div class="bag" aria-hidden="true"></div>
+
+<section class="band"><div class="in"><span class="tag">視覺系統</span>
+<h2>材料都從老台灣的街上來</h2>
+<div class="mats"><figure><i style="background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--paper) 34px 68px)"></i><figcaption><b>遮雨棚</b>頁首與匯出圖片</figcaption></figure><figure><i style="background:var(--tile) 0 0/64px 64px"></i><figcaption><b>老花磚</b>縣市按鈕、分隔</figcaption></figure><figure><i style="background:var(--terr)"></i><figcaption><b>磨石子</b>Banner 的地板</figcaption></figure><figure><i style="background:var(--bag)"></i><figcaption><b>茄芷袋</b>邊條與小羊的提袋</figcaption></figure><figure><i style="background:var(--paper)"><svg viewBox="0 0 150 128" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><pattern id="gp" width="50" height="34" patternUnits="userSpaceOnUse"><g fill="none" stroke="#1f4039" stroke-width="2.5"><path d="M0 17h50M25 0v34M25 17c-4-16-22-14-20-4 1 6 9 5 8 0M25 17c4-16 22-14 20-4-1 6-9 5-8 0M25 17c-4 16-22 14-20 4 1-6 9-5 8 0M25 17c4 16 22 14 20 4-1-6-9-5-8 0"/></g><circle cx="25" cy="17" r="4" fill="#b5352a"/></pattern></defs><path fill="url(#gp)" d="M0 0h150v136H0z"/></svg></i><figcaption><b>鐵窗花</b>縣市選單的窗框</figcaption></figure></div>
+<div class="pal"><span style="background:#b5352a;color:#fff">招牌紅<br>#B5352A</span><span style="background:#1f4039;color:#fff">窗框綠<br>#1F4039</span><span style="background:#d3e5d8">薄荷牆<br>#D3E5D8</span><span style="background:#edb843">芥黃<br>#EDB843</span><span style="background:#fffaf0">米紙<br>#FFFAF0</span><span style="background:#2f6690;color:#fff">茄芷藍<br>#2F6690</span></div>
+<ul class="cast"><li><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#mama"/></svg><br>孕期</li><li><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#baby"/></svg><br>產後新生兒</li><li><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#s0"/></svg><br>網路申請</li><li><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#s1"/></svg><br>實體門市</li><li><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#s2"/></svg><br>消費／運費</li><li><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#s3"/></svg><br>抽選／限量</li><li><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#s4"/></svg><br>手冊折扣</li></ul>
+</div></section>
+
+<section class="band role"><div class="in"><span class="tag">我負責的事</span>
+<h2>我決定方向和標準，<wbr>AI 協助查證和開發</h2>
+<div class="rc"><div><h3>企劃與內容架構</h3><ul><li><b>找題目</b>：從家人的需要出發，選定素材來源</li><li><b>訂規則</b>：只收 2027 的有效活動，過期攻略不放，每項都要核對真實性</li><li><b>設計分類</b>：五種領取方式、孕期與產後兩個階段，加上縣市篩選</li><li><b>規劃功能</b>：勾選想領、依手機和電腦尺寸匯出一頁清單</li></ul></div>
+<div><h3>視覺方向與使用體驗</h3><ul><li><b>風格定調</b>：台式復古搭配羊年小羊，控制項走日系簡約</li><li><b>版面調整</b>：縣市選單移到 Banner 下方，刪掉多餘說明</li><li><b>裝置分流</b>：要求手機和電腦各有適合的操作方式</li><li><b>試用回饋</b>：實際操作後，逐一指出要滑太遠、看不到選項的地方</li></ul></div></div>
+<p class="ai">AI 工具使用 Claude：依我訂的規則讀取貼文、比對官網和整理站，撰寫程式、繪製小羊與花磚的向量圖，並測試各種螢幕尺寸。採用、修改或推翻，都由我決定。</p>
+</div></section>
+
+<section class="band"><div class="in"><span class="tag">成果</span>
+<h2>已經上線，<wbr>打開就能用</h2>
+<div class="nums"><div><b>101</b><span>項媽媽禮、課程與手冊折扣</span></div><div><b>55</b><span>項不用花錢</span></div><div><b>50</b><span>項看過官方頁面</span></div><div><b>19</b><span>個縣市可以篩選</span></div></div>
+<p class="sm">數字為 2026 年 12 月 30 日的資料。活動會異動，網站上每張卡片都附有來源連結，領取前以品牌公告為準。</p>
+</div></section>
+</main>
+<footer><div class="in"><svg viewBox="0 0 130 84" aria-hidden="true"><use href="#nap"/></svg><div><h3>2027 媽媽禮地圖</h3><p>企劃、內容架構、視覺方向：劉芷涵</p></div><div class="btns"><a class="btn" href="https://renaliu2026.github.io/2027babygift/" target="_blank" rel="noopener">打開網站</a><a class="btn w" href="https://renaliu2026.github.io/marketing-Hub/case/" target="_blank" rel="noopener">看另一個作品：小m總管</a></div></div></footer>
+</body></html>
