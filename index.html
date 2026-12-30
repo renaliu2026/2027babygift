@@ -107,7 +107,7 @@ button.jp:active,a.jp:active{background:#ece5d3}
 <div class="in">
 <div class="ttl">
 <div class="name"><span class="sign">丁未羊年</span><h1><span>2027</span><span>媽媽禮地圖</span></h1></div>
-<div class="fig"><div><b>93</b>項可申請<br>或等下一梯</div><div><b id="nfree">–</b>項不用<br>花錢</div><div><b id="noff">–</b>項看過<br>官方頁面</div></div>
+<div class="fig"><div><b>101</b>項可申請<br>或等下一梯</div><div><b id="nfree">–</b>項不用<br>花錢</div><div><b id="noff">–</b>項看過<br>官方頁面</div></div>
 </div>
 <svg class="scene" viewBox="0 0 720 372" role="img" aria-label="小羊一家提著茄芷袋逛柑仔店，羊老闆在櫃台後面，屋頂上睡著一隻小羊">
 <defs><pattern id="brick" width="28" height="16" patternUnits="userSpaceOnUse"><path fill="#b5352a" d="M0 0h28v16H0z"/><path d="M0 .8h28M0 8.8h28M7 0v8M21 8v8" stroke="#d98a72" stroke-width="1.6"/></pattern>
@@ -193,7 +193,7 @@ dl{margin:0;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px;
 <p class="lab">想用什麼方式領？</p>
 <div class="seg jp scr"><i class="thumb"></i><div class="tabs" data-tabs role="group" aria-label="領取方式"></div></div>
 <div class="row"><label class="field jp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input type="search" data-q placeholder="搜尋品牌或贈品，例如 尿布、8 折" aria-label="搜尋品牌或贈品"></label>
-<div class="sws"><label class="sw"><input type="checkbox" role="switch" data-f="free">只看免費</label><label class="sw"><input type="checkbox" role="switch" data-f="off">只看官方查證</label><label class="sw"><input type="checkbox" role="switch" data-f="shop">只看有門市</label></div></div>
+<div class="sws"><label class="sw"><input type="checkbox" role="switch" data-f="free">只看免費</label><label class="sw"><input type="checkbox" role="switch" data-f="off">只看官方查證</label><label class="sw"><input type="checkbox" role="switch" data-f="shop">只看有門市</label><label class="sw"><input type="checkbox" role="switch" data-f="net">只看線上</label></div></div>
 </div></div>
 </div>
 <main>
@@ -279,7 +279,7 @@ html{scroll-padding-top:78px}body{padding-bottom:calc(92px + env(safe-area-inset
 <dialog id="sheet" class="jp" aria-labelledby="sht"><div class="top"><h2 id="sht"></h2><button type="button" class="x" data-close aria-label="關閉">✕</button></div>
 <div data-v="county"><div class="map" data-map role="group" aria-label="縣市篩選"></div></div>
 <div data-v="more"><label class="field jp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input type="search" data-q placeholder="搜尋品牌或贈品" aria-label="搜尋品牌或贈品"></label><div class="seg" style="position:relative;margin:14px 0"><i class="thumb"></i><div class="tabs three" data-stage role="group" aria-label="階段"></div></div>
-<div class="sws"><label class="sw"><input type="checkbox" role="switch" data-f="free">只看免費</label><label class="sw"><input type="checkbox" role="switch" data-f="off">只看官方查證</label><label class="sw"><input type="checkbox" role="switch" data-f="shop">只看有門市</label></div></div>
+<div class="sws"><label class="sw"><input type="checkbox" role="switch" data-f="free">只看免費</label><label class="sw"><input type="checkbox" role="switch" data-f="off">只看官方查證</label><label class="sw"><input type="checkbox" role="switch" data-f="shop">只看有門市</label><label class="sw"><input type="checkbox" role="switch" data-f="net">只看線上</label></div></div>
 <button type="button" class="pill jp pri" data-close="res" id="see"></button></dialog>
 <div id="fab" class="jp" role="region" aria-label="我的領取清單"><p><b>已選 <span data-n>0</span> 項</b><small id="wantNames"></small></p><button type="button" class="pill jp pri" data-plan>匯出清單</button></div>
 <style>
@@ -318,7 +318,7 @@ dialog.pl{border:0;padding:0;color:var(--ink);max-width:none;max-height:none}
 {
 const HM='https://huangmomtaiwan.com/mom-gift/',PX='https://huangmom.pixnet.net/blog/posts/17330643072';
 const C='台北 新北 基隆 桃園 新竹市 新竹縣 苗栗 台中 彰化 南投 雲林 嘉義市 嘉義縣 台南 高雄 屏東 宜蘭 花蓮 台東 澎湖 金門 連江'.split(' ');
-const K=[['網路申請','免消費，手機填單寄到家'],['實體門市','到店、到櫃或到展場領取'],['消費／運費','要買東西、付運費或處理費'],['抽選／限量','完成任務後抽籤，或每月限量'],['手冊折扣','到百貨專櫃或門市出示手冊，買東西更便宜']];
+const K=[['網路申請','免消費，手機填單寄到家'],['實體門市','到店、到櫃或到展場領取'],['消費／運費','要買東西、付運費或處理費'],['抽選／限量','完成任務後抽籤，或每月限量'],['手冊折扣','到專櫃、門市或官網，憑孕媽身分買得更便宜']];
 const G=[['','不分階段'],['p','孕期活動'],['b','產後新生兒活動']];
 const V={A:'官方查證',B:'整理站查證',C:'未證實'};
 const MW='基隆 台北 新北 桃園 新竹市 新竹縣 台中 彰化 雲林 嘉義市 台南 高雄 宜蘭 花蓮';
@@ -339,7 +339,7 @@ const D=[
 {k:0,s:'p',n:'中衛 CSD',g:'純水清淨棉一盒',w:'懷孕中',h:'官方 LINE 輸入「媽媽禮」填問卷',c:'免費',f:1,t:'未公告截止',v:'B',on:1,u:HM+'csd/',m:'每月再抽 50 名送小禮。'},
 {k:0,s:'p',n:'新肌霓',g:'妊娠霜、妊娠油試用包',w:'懷孕中',h:'加官方 LINE 填表並傳手冊照片，約一週寄出',c:'免費',f:1,t:'未公告截止',v:'B',on:1,u:HM+'ingeni/'},
 
-{k:1,s:'p',n:'麗嬰房',g:'推車提袋、1.2 萬元育兒金（折價券）',w:'懷孕中，每本手冊一份',h:'官方 LINE 填資料，本人帶手冊、身分證、手機到店',c:'免費',f:1,t:'數量有限，贈完為止',v:'A',ct:'基隆 台北 新北 桃園 新竹市 新竹縣 台中 彰化 南投 雲林 嘉義市 嘉義縣 台南 高雄 屏東 宜蘭 花蓮',u:'https://www.lesenphants.com.tw/lesenphants',m:'可另以 99 元加購包屁衣。整理站提醒領取後可能接到行銷電話。'},
+{k:1,s:'p',n:'麗嬰房',g:'推車提袋、1.2 萬元育兒金（折價券）',w:'懷孕中，每本手冊一份',h:'官方 LINE 填資料，本人帶手冊、身分證、手機到店',c:'免費',f:1,t:'數量有限，贈完為止',v:'A',ct:'基隆 台北 新北 桃園 新竹市 新竹縣 台中 彰化 南投 雲林 嘉義市 嘉義縣 台南 高雄 屏東 宜蘭 花蓮',u:'https://www.lesenphants.com.tw/lesenphants',m:'育兒金在官網購物也能折抵。可另以 99 元加購包屁衣。整理站提醒領取後可能接到行銷電話。'},
 {k:1,s:'p',n:'媽媽餵 mamaway｜芬蘭箱',g:'芬蘭嬰兒箱',w:'懷孕中本人，產後不能領',h:'帶手冊和證件到店，完成寶寶睡眠安全說明',c:'免費',f:1,t:'官網頁面開放中',v:'A',ct:MW,o:'澎湖 金門 連江',u:'https://www.mamaway.com.tw/webpage/6/',m:'離島可線上申請。箱子攤平約 84×79 公分，建議開車。'},
 {k:1,s:'p',n:'好婆婆月子餐',g:'束口袋、奶嘴刷、感溫湯匙、圍兜、手帕等',w:'懷孕未生產',h:'官網填表，專人聯絡後到店領',c:'免費',f:1,t:'2027/1/1～3/31 加贈滿意寶寶 NB 試用包',v:'A',ct:'桃園 新竹市 苗栗 台中 彰化 南投 高雄 花蓮 金門',u:'https://www.mami520.com.tw/free.php',m:'基隆、宜蘭、台南與台北、桃園部分區只能到台中創始店領；雲林、嘉義到彰化店；新北多區限試吃外送時配送。'},
 {k:1,s:'pb',n:'婦幼展（2027 場次）',g:'福袋、媽媽手冊換禮、品牌試用品',w:'持媽媽或寶寶手冊',h:'先線上索取免費票',c:'免費',f:1,t:'台北 2/19–22、4/2–5；台中 2/26–3/1；高雄 3/12–15',v:'A',ct:'台北 台中 高雄',u:'https://mommybaby-tpe.kje-event.com.tw',m:'場地：南港展覽館、台北世貿、臺中國際會展中心、高雄展覽館。高雄場另有寶寶爬行賽（8 個月～2 歲）。各場贈品到展前才公布。'},
@@ -420,7 +420,15 @@ const D=[
 {k:2,s:'pb',n:'S-26 金幼兒樂',g:'400g 試用罐',w:'懷孕中或寶寶 3 歲以下，每胎一次',h:'官網填單、上傳手冊，審核後 7 天內付款',c:'150 元',t:'本期到 2026/12/31；近幾個月都有續辦，1 月請再確認',v:'A',on:1,u:'https://www.nestlefamilynes.com.tw/s26/trial-gold',m:'宅配免運。這是 1 歲以上的成長奶粉，買之前先看罐上標示的適用年齡。'},
 {k:2,s:'pb',n:'明治樂樂 Q 貝',g:'試用價一盒',w:'明治會員，每人限一次',h:'官網領優惠條碼，線上宅配或到合作通路兌換',c:'200 元',t:'官網開放中，領完為止',v:'A',on:1,u:'https://www.meijimama.com.tw/baby/coupon',m:'沒用過首購優惠券才能買。線上宅配限台灣本島，運費依通路規定。'},
 {k:2,s:'pb',n:'YODEE 優迪',g:'媽媽寶寶禮，內容依現場',w:'持媽媽手冊或寶寶手冊',h:'到專櫃加入會員並消費',c:'不限金額消費',t:'櫃點不定時活動，送完為止，先電話確認',v:'B',ct:'台北 新北 桃園 新竹市 台南',u:'https://huangmomtaiwan.com/mom-gift/yodee/',m:'最近一次公告是 10 月的桃園大江櫃，其他櫃點不一定同時有。'},
-{k:4,s:'p',n:'愛佳倍 agapebaby｜會員媽媽禮',g:'200 元購物金，單筆滿 1,500 元可折',w:'官網會員，媽媽禮表單審核通過',h:'官網會員制度頁填申請表',c:'滿 1,500 折 200',t:'核發後 60 天內使用',v:'A',on:1,u:'https://www.agapebaby.com.tw/pages/membership',m:'官網和百貨專櫃的會員分開。舊攻略的「專櫃滿 350 元換媽媽禮」已查不到。'}
+{k:4,s:'p',n:'愛佳倍 agapebaby｜會員媽媽禮',g:'200 元購物金，單筆滿 1,500 元可折',w:'官網會員，媽媽禮表單審核通過',h:'官網會員制度頁填申請表',c:'滿 1,500 折 200',t:'核發後 60 天內使用',v:'A',on:1,u:'https://www.agapebaby.com.tw/pages/membership',m:'官網和百貨專櫃的會員分開。舊攻略的「專櫃滿 350 元換媽媽禮」已查不到。'},
+{k:0,s:'pb',n:'健康力 Dr.Advice',g:'益暢敏益生菌 7 日體驗包',w:'懷孕～寶寶 6 歲，新會員每戶一次',h:'官網表單上傳健保卡和手冊預產期頁合照，客服確認後寄出',c:'免費',f:1,t:'官網表單開放中',v:'A',on:1,u:'https://direct.dradvice.asia/forms/AGOTH',m:'含牛奶和蝦蟹類成分，過敏者不要吃；孕期吃之前先問醫師。客服會打電話確認地址。'},
+{k:0,s:'p',n:'好孕家',g:'綜合維他命 10 日份、棉紗布巾、營養品試吃 4 入',w:'領有媽媽手冊的孕媽咪',h:'加官方 LINE 綁會員，輸入「好孕家媽媽禮」填表',c:'免費',f:1,t:'11/23 起限 100 份，索完為止',v:'B',on:1,u:'https://huangmomtaiwan.com/mom-gift/doubleline/',m:'可能已索完，先在 LINE 問還有沒有。'},
+{k:0,s:'p',n:'神乎奇際',g:'當月好禮、實體版取名工具書',w:'領有媽媽手冊的孕媽咪',h:'官方 LINE 選單「月月好禮」，填表並上傳手冊',c:'免費',f:1,t:'每月限量，內容依當月公告',v:'B',on:1,u:'https://huangmomtaiwan.com/mom-gift/capturemiracle/'},
+{k:0,s:'pb',n:'大地之愛',g:'寶寶副食品或成長配方試用包，可自選',w:'新會員；媽媽禮另需媽媽手冊',h:'註冊送 10 Q 幣，剛好折抵 100 元處理費',c:'入會點數折抵',f:1,t:'未公告截止，依庫存',v:'B',on:1,u:'https://huangmomtaiwan.com/mom-gift/earthlove/',m:'每月另有媽媽禮、寶寶見面禮，需自付 50～100 元運費。'},
+{k:0,s:'pb',n:'豐力富 安滿',g:'媽媽奶粉或 1～3 歲奶粉試用包',w:'官網會員，每人限一次',h:'註冊 MommyTalk 會員後申請',c:'免費',f:1,t:'未公告截止',v:'B',on:1,u:'https://www.mommytalk.com.tw/member_join_step1.php',m:'另有會員首購優惠價，依官網顯示。'},
+{k:2,s:'pb',n:'捷比童裝 Jaybee',g:'媽媽包、熊熊浴巾、束腹帶、安撫娃娃',w:'懷孕 24 週以上～產後 3 個月',h:'官方 LINE 輸入「我要申請媽媽禮」，審核後拿優惠券下單',c:'滿 1,880 元',t:'未公告截止，內容會更換',v:'B',on:1,u:'https://huangmomtaiwan.com/mom-gift/jaybee/',m:'門市也能領，縣市未公布，請先問官方 LINE。內容是 2025 年的組合。'},
+{k:2,s:'pb',n:'麗貝樂 Libero',g:'尿布試用包一包',w:'孕期或有寶寶，一次一包',h:'官方 LINE 申請',c:'60 元處理費',t:'品牌可能隨時停止',v:'B',on:1,u:'https://www.facebook.com/Libero.TW',m:'粉專不定期另有正品抽獎。'},
+{k:4,s:'pb',n:'蝦皮媽咪會員',g:'母嬰用品折價券、部分商品會員價',w:'加入蝦皮媽咪會員，可能需上傳手冊',h:'蝦皮 App 加入後領券',c:'滿 2,000 折 200',t:'每週換券；折扣是 11 月的券，以 App 顯示為準',v:'B',on:1,u:'https://shopee.tw/m/mamaprogram',m:'和「蝦皮媽咪交流區」的育兒箱抽獎是兩個活動。'}
 ];
 const CAL=[['2027-01-01','1/1（五）','媽媽餵育兒大禮包 2027 首梯開放'],['2027-01-05','1/5（二）','阿嬤的配方 12:00 開放；黃色小鴨本梯截止'],['2027-01-09','1/9（六）','白沙屯拱天宮 7:30 發放寶寶結緣品'],['2027-01-10','1/10（日）','明治媽媽教室：桃園、新北、台中、台南、高雄'],['2027-01-15','1/15（五）','媽咪拜育兒箱報名截止，1/20 公布'],['2027-01-20','1/20（三）','Jolly 依慣例開放新一梯'],['2027-01-22','1/22（五）','芳茲線上媽媽教室，每場限 100 名'],['2027-01-30','1/30（六）','新光人壽誕生禮截止'],['2027-02-11','2/11（四）','阿嬤的配方 12:00 開放'],['2027-02-22','2/19–2/22','台北婦幼展，南港展覽館一館'],['2027-03-01','2/26–3/1','台中婦幼展，臺中國際會展中心'],['2027-03-15','3/12–3/15','高雄婦幼展，高雄展覽館'],['2027-03-31','3/31（三）','好婆婆加贈尿布試用包截止'],['2027-04-05','4/2–4/5','台北婦幼展，台北世貿一館'],['2027-11-30','11/30（二）','亞尼活力羊寶娃娃截止']];
 
@@ -428,12 +436,13 @@ const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+
 const full=c=>'台北 新北 桃園 台中 台南 高雄 基隆'.split(' ').includes(c)?c+'市':/[市縣]$/.test(c)?c:c+'縣';
 D.forEach((d,i)=>{d.cts=d.ct?d.ct.split(' '):[];d.id=d.n});
 const opened=new Set();
-let S={want:[],c:'',g:'',k:-1,q:'',free:false,off:false,shop:false,done:[]};
+let S={want:[],net:false,c:'',g:'',k:-1,q:'',free:false,off:false,shop:false,done:[]};
 try{S={...S,...JSON.parse(localStorage.getItem('momgift27')||'{}')}}catch(x){}
 const save=()=>{try{localStorage.setItem('momgift27',JSON.stringify(S))}catch(x){}};
 const hit=(d,cat=true,stg=true)=>{
   if(stg&&S.g&&!d.s.includes(S.g))return 0;
   if(cat&&S.k>=0&&d.k!==S.k)return 0;
+  if(S.net&&!d.on&&!(S.c&&(d.o||'').split(' ').includes(S.c)))return 0;
   if(S.free&&!d.f||S.off&&d.v!=='A'||S.shop&&!(S.c?d.cts.includes(S.c):d.cts.length))return 0;
   if(S.c&&!d.on&&!d.cts.includes(S.c)&&!(d.o||'').split(' ').includes(S.c))return 0;
   const q=S.q.trim().toLowerCase();
@@ -455,7 +464,7 @@ const draw=()=>{
   put('[data-stage]',G.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="${S.g===g[0]}"><svg viewBox="0 0 120 122" aria-hidden="true"><use href="#${{p:'mama',b:'baby'}[g[0]]||'s1'}"/></svg><span>${g[1].replace('活動','<wbr>活動')}<small>${D.filter(d=>(!g[0]||d.s.includes(g[0]))&&hit(d,true,false)).length} 項</small></span></button>`).join(''));
   const r=D.filter(d=>hit(d));
   $('sum').textContent=`${S.c?full(S.c)+'可領':'全台'}共 ${r.length} 項`+(S.c&&!S.shop?`，其中 ${r.filter(d=>d.cts.includes(S.c)).length} 項在當地有門市`:'');
-  const more=[S.g,S.q.trim(),S.free,S.off,S.shop].filter(Boolean).length;
+  const more=[S.g,S.q.trim(),S.free,S.off,S.shop,S.net].filter(Boolean).length;
   $('clr').hidden=!(S.c||S.k>=0||more);
   $('bc').textContent=S.c?full(S.c):'全台灣';$('bf').textContent=more?`篩選 ${more}`:'篩選';
   $('bc').parentNode.classList.toggle('on',!!S.c);$('bf').parentNode.classList.toggle('on',!!more);$('see').textContent=`看 ${r.length} 項結果`;
@@ -473,7 +482,7 @@ Q('[data-county]').forEach(x=>x.onchange=()=>{S.c=x.value;draw();jumpRes(x);stri
 const strip=()=>{const m=document.querySelector('.pick .map'),b=m.querySelector('[aria-pressed=true]');if(b&&m.scrollWidth>m.clientWidth)m.scrollTo({left:b.offsetLeft-m.offsetLeft-(m.clientWidth-b.offsetWidth)/2,behavior:calm()?'auto':'smooth'})};
 const pick=(sel,key,fn)=>Q(sel).forEach(box=>box.onclick=x=>{const b=x.target.closest('button');if(!b)return;const v=b.dataset[key],l=box.scrollLeft;fn(v);draw();box.scrollLeft=l;const n=box.querySelector(`[data-${key}="${v}"]`);n.focus({preventScroll:true});jumpRes(box)});
 pick('[data-map]','c',v=>S.c=S.c===v?'':v);pick('[data-tabs]','k',v=>S.k=+v);pick('[data-stage]','g',v=>S.g=v);
-$('clr').onclick=()=>{Object.assign(S,{c:'',g:'',k:-1,q:'',free:false,off:false,shop:false});draw();document.querySelector('[data-tabs] button').focus({preventScroll:true})};
+$('clr').onclick=()=>{Object.assign(S,{c:'',g:'',k:-1,q:'',free:false,off:false,shop:false,net:false});draw();document.querySelector('[data-tabs] button').focus({preventScroll:true})};
 $('list').onclick=x=>{const b=x.target.closest('[data-o]');if(!b)return;const i=b.dataset.o,o=!opened.has(i);o?opened.add(i):opened.delete(i);b.closest('.card').classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'收起':'看領法'};
 /* 我的清單：畫成一張固定尺寸的圖 */
 const cnt=()=>{const n=S.want.length;Q('[data-n]').forEach(x=>x.textContent=n);$('wantNames').textContent=S.want.slice().reverse().join('、');bottom()};
